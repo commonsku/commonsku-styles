@@ -76,7 +76,7 @@ export function useNumberInput(props: useNumberInputProps) {
         setState(s => ({
             ...s,
             type: '',
-            last_value: num || '',
+            last_value: num || num === 0 ? num : '',
             value: num === '' ? '' : (+num).toLocaleString(undefined, localeOptions),
         }));
     }
@@ -114,6 +114,7 @@ export function useNumberInput(props: useNumberInputProps) {
     return {
         ref: inputRef,
         value: state.value,
+        rawValue: state.last_value,
         inputMode: inputMode || 'decimal',
         type: state.type,
         onChange: handleChange,
