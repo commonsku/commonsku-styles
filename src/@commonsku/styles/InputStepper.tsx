@@ -151,6 +151,7 @@ export default function InputStepper(props: InputStepperProps) {
     const {
         ref,
         value,
+        rawValue,
         inputMode,
         onChange,
         onBlur,
@@ -185,7 +186,9 @@ export default function InputStepper(props: InputStepperProps) {
         handleDecrement();
     });
 
-    const valueNumber = typeof value === 'string' ? parseFloat(value) : value;
+    // `value` is the locale-formatted display string ("1,234", "$5.00") while blurred,
+    // which parseFloat misreads, so step from the unformatted value instead.
+    const valueNumber = typeof rawValue === 'string' ? parseFloat(rawValue) : rawValue;
     const decrementButtonVariant = disabled || !canDecrement(valueNumber, min)
         ? "disabled" : "primary";
     const incrementButtonVariant = disabled || !canIncrement(valueNumber, max)
